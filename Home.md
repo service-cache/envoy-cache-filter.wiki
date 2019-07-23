@@ -1,10 +1,30 @@
 # Overview
 
-Envoy-Cache-Filter is a envoy filter that let envoy support caching for services in an Istio-enabled Kubernetes cluster.
+Envoy-Cache-Filter is an envoy filter that let envoy support caching for services in an Istio-enabled Kubernetes cluster.
+
+> Caution: for now, only the services that are accessible via HTTP protocol are supported to use this cache function. In future, we may want to add gRPC support.
+
+There are 3 components working together to enable a service to be cacheable:
+
+## Envoy-Cache-Filter
+
+## A third-party memory-cache system
+
+You can use redis or other memory-cache system to cache the HTTP responses.
+
+## ServiceCache custom resource
+
+ServiceCache is used to define what service and its resources are to be cached. See [Service-Cache-Operator](https://github.com/service-cache/service-cache-operator/wiki) for more details.
 
 # How Envoy-Cache-Filter works
 
 In this section, we will explain how the envoy-cache-filter works.
 
-## Sync and get configurations from ServiceCache custom resource
+## Sync and get caching configurations
+
+The configurations of what services to be cached are stored in _ServiceCache_ custom resource. So Envoy-Cache-Filter needs to get the configurations from _ServiceCache_ resource, and must be able to ensure the configurations up-to-date.
+
+## Intercept the requests
+
+The Envoy-Cache-Filter intercepts an HTTP request. If this HTTP request is going to access the resource that is capable of caching, the Envoy-Cache-Filter finds the cacheable data from cache and return it directly.
 
