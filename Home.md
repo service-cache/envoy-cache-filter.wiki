@@ -6,6 +6,25 @@ Envoy-Cache-Filter is an envoy filter that let envoy support caching for service
 
 There are 3 components working together to enable a service to be cacheable:
 
+```
+
+    ‚---------------------------------.
+    |  POD                            |
+    |   ,-------------------------.   |
+    |   |  Envoy                  |   |
+    |   |  ,--------------------. |   |         ‚-----------------------.
+    |   |  | Envoy-Cache-Filter |-|---|-------->|     3rdparty cache    |
+    |   |  ‛--------------------’ |   |         | (cache HTTP response) |
+    |   ‛-----------|-------------’   |         `-----------------------´
+    `---------------|-----------------´
+                    |
+                    V
+        ‚------------------------.
+        |      ServiceCache      |
+        | (cache configurations) |
+        `------------------------´
+```
+
 ## Envoy-Cache-Filter
 
 The envoy filter that we will describe in this page.
