@@ -7,7 +7,6 @@ Envoy-Cache-Filter is an envoy filter that let envoy support caching for service
 There are 3 components working together to enable a service to be cacheable:
 
 ```
-
     ‚---------------------------------.
     |  POD                            |
     |   ,-------------------------.   |
@@ -52,3 +51,40 @@ TODO: watch ServiceCache to get the events in order to keep local configuration 
 The Envoy-Cache-Filter intercepts an HTTP request. If this HTTP request is going to access the resource that is capable of caching, the Envoy-Cache-Filter finds the cacheable data from cache and return it directly.
 
 The picture illustrate the process:
+
+```
+        ‚-------------------.
+    ‚-> |       Client      | <-----------------------.
+    |   `-------------------´                         |
+    |             |                                   |
+    |             |                                   |
+    |             ▽                                   |
+    |   ‚-------------------.                         |
+    |   |   a http request  |                         |
+    |   `-------------------´                         |
+    |             |                                   |
+    |             |                               response
+    |             ▽                                   |
+    |   ‚--------------------.                        |
+    |   | Envoy-Cache-Filter | ---------.             |
+    |   `--------------------´          |             |
+    |             |                     ▽             |
+    |             |             ‚--------------.      |
+    |            / \            | ServiceCache |      |
+    |           /   \           `--------------´      |
+    |          / Is  \                                |
+    |         /service\                     ‚--------------------.
+    |         \cacheab/ ------- No -------> | the target service |
+    |          \ -le?/                      `--------------------´
+    |           \   /
+    |            \ /
+    |             |
+ response         |
+    |            Yes
+    |             |
+    |             ▽
+‚---------------------.
+|    3rdparty Cache   |
+|  (cached response)  |
+`---------------------´
+```
