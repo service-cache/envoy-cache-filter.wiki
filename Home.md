@@ -48,7 +48,7 @@ TODO: watch ServiceCache to get the events in order to keep local configuration 
 
 ## Intercept the requests
 
-The Envoy-Cache-Filter intercepts an HTTP request. If this HTTP request is going to access the resource that is capable of caching, the Envoy-Cache-Filter finds the cacheable data from cache and return it directly.
+The Envoy-Cache-Filter intercepts an HTTP request.
 
 The picture illustrate the process:
 
@@ -88,3 +88,9 @@ The picture illustrate the process:
 |  (cached response)  |
 `---------------------´
 ```
+
+If this HTTP request is going to access the resource that is capable of caching, the Envoy-Cache-Filter finds the cacheable data from cache and return it directly.
+
+Otherwise, if Envoy-Cache-Filter doesn't find the cached data in cache system, Envoy-Cache-Filter fetches the response from service and caches it.
+
+If the HTTP request is not going to access a cacheable resource, Envoy-Cache-Filter forwards the request to the target service.
